@@ -25,15 +25,29 @@ def generate_launch_description():
         "robot_namespace", default_value="robot", description="The namespace of the robot"
     )
 
+    orb_slam3_param_file = LaunchConfiguration("orb_slam3_param_file")
+    declare_orb_slam3_param_file_cmd = DeclareLaunchArgument(
+        name="orb_slam3_param_file",
+        default_value="euroc_mono_imu.yaml", # gazebo_mono_imu.yaml
+        description="Path to the ORB-SLAM3 parameter file",
+    )
+
+    ros_params_file = LaunchConfiguration("ros_params_file")
+    declare_ros_params_file_cmd = DeclareLaunchArgument(
+        name="ros_params_file",
+        default_value="euroc-mono-imu-ros-params.yaml", # gazebo-mono-imu-ros-params.yaml
+        description="Path to the ROS2 parameters file",
+    )
+
     def all_nodes_launch(context, robot_namespace):
         params_file = LaunchConfiguration("params_file")
         vocabulary_file_path = "/home/orb/ORB_SLAM3/Vocabulary/ORBvoc.txt"
         # NOTE: keep settings path consistent with existing launch files. Replace as needed.
-        config_file_path = "/root/colcon_ws/src/orb_slam3_ros2_wrapper/params/orb_slam3_params/gazebo_mono_imu.yaml"
+        config_file_path = "/root/colcon_ws/src/orb_slam3_ros2_wrapper/params/orb_slam3_params/" + orb_slam3_param_file.perform(context)
 
         declare_params_file_cmd = DeclareLaunchArgument(
             "params_file",
-            default_value=os.path.join(orb_wrapper_pkg, "params", "ros_params", "gazebo-mono-imu-ros-params.yaml"),
+            default_value=os.path.join(orb_wrapper_pkg, "params", "ros_params", ros_params_file.perform(context)),
             description="Full path to the ROS2 parameters file to use for all launched nodes",
         )
 
@@ -67,6 +81,8 @@ def generate_launch_description():
     return LaunchDescription(
         [
             declare_use_sim_time_cmd,
+            declare_orb_slam3_param_file_cmd,
+            declare_ros_params_file_cmd,
             robot_namespace_arg,
             opaque_function,
         ]
