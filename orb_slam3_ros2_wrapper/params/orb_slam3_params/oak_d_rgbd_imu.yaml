@@ -1,0 +1,72 @@
+%YAML:1.0
+#--------------------------------------------------------------------------------------------
+# Camera Parameters - OAK-D (kakolewo dataset)
+#--------------------------------------------------------------------------------------------
+Camera.type: "PinHole"
+
+Camera.fx: 766.2310791015625
+Camera.fy: 766.2310791015625
+Camera.cx: 629.309326171875
+Camera.cy: 367.4263916015625
+
+Camera.k1: 0.0
+Camera.k2: 0.0
+Camera.p1: 0.0
+Camera.p2: 0.0
+Camera.k3: 0.0
+
+Camera.width: 1280
+Camera.height: 720
+Camera.fps: 5.0
+Camera.bf: 57.467
+Camera.RGB: 1
+
+ThDepth: 40.0
+DepthMapFactor: 1.0
+
+#--------------------------------------------------------------------------------------------
+# IMU Parameters
+#--------------------------------------------------------------------------------------------
+Tbc: !!opencv-matrix
+  rows: 4
+  cols: 4
+  dt: f
+  data: [ 0.0,  0.0, -1.0,  0.013662,
+          0.0,  1.0,  0.0, -0.015000,
+          1.0,  0.0,  0.0,  0.000000,
+          0.0,  0.0,  0.0,  1.000000]
+
+IMU.InsertKFsWhenLost: 0
+IMU.NoiseGyro:  0.002
+IMU.NoiseAcc:   0.02
+IMU.GyroWalk:   0.00024
+IMU.AccWalk:    0.00024
+IMU.Frequency:  160
+
+#--------------------------------------------------------------------------------------------
+# ORB Parameters
+#--------------------------------------------------------------------------------------------
+ORBextractor.nFeatures:   1500
+ORBextractor.scaleFactor: 1.2
+ORBextractor.nLevels:     8
+ORBextractor.iniThFAST:   20
+ORBextractor.minThFAST:   7
+
+#--------------------------------------------------------------------------------------------
+# Viewer Parameters
+#--------------------------------------------------------------------------------------------
+Viewer.KeyFrameSize: 0.05
+Viewer.KeyFrameLineWidth: 1
+Viewer.GraphLineWidth: 0.9
+Viewer.PointSize: 2
+Viewer.CameraSize: 0.08
+Viewer.CameraLineWidth: 3
+Viewer.ViewpointX: 0
+Viewer.ViewpointY: -0.7
+Viewer.ViewpointZ: -1.8
+Viewer.ViewpointF: 500
+
+#--------------------------------------------------------------------------------------------
+# System Parameters
+#--------------------------------------------------------------------------------------------
+System.SaveAtlasToFile: ./atlas

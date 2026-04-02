@@ -106,8 +106,7 @@ namespace ORB_SLAM3_Wrapper
         }
         if (vImuMeas.empty())
         {
-            RCLCPP_WARN(this->get_logger(), "No IMU measurements between two RGBD frames!");
-            return;
+            RCLCPP_WARN(this->get_logger(), "No IMU measurements between two RGBD frames, continuing anyway.");
         }
 
         // track the frame.

@@ -1,0 +1,7 @@
+───────────────────────── Results for RosbagDataset Sequence kakolewo_imu ──────────────────────────
++-------------------+-------+-------+
+|            Metric | Value | Units |
++===================+=======+=======+
+| Average Frequency |  182  | Hz    |
+|   Average Runtime |   6   | ms    |
++-------------------+-------+-------+

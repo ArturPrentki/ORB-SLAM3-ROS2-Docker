@@ -29,17 +29,17 @@ def generate_launch_description():
         description='Use simulation (Gazebo) clock if true')
 
     robot_namespace =  LaunchConfiguration('robot_namespace')
-    robot_namespace_arg = DeclareLaunchArgument('robot_namespace', default_value="robot",
+    robot_namespace_arg = DeclareLaunchArgument('robot_namespace', default_value="",
         description='The namespace of the robot')
 #---------------------------------------------
 
     def all_nodes_launch(context, robot_namespace):
         params_file = LaunchConfiguration('params_file')
         vocabulary_file_path = "/home/orb/ORB_SLAM3/Vocabulary/ORBvoc.txt"
-        config_file_path = "/root/colcon_ws/src/orb_slam3_ros2_wrapper/params/orb_slam3_params/gazebo_rgbd_imu.yaml"
+        config_file_path = "/root/colcon_ws/src/orb_slam3_ros2_wrapper/params/orb_slam3_params/oak_d_rgbd_imu.yaml"
         declare_params_file_cmd = DeclareLaunchArgument(
             'params_file',
-            default_value=os.path.join(orb_wrapper_pkg, 'params','ros_params', 'gazebo-rgbd-imu-ros-params.yaml'),
+            default_value=os.path.join(orb_wrapper_pkg, 'params','ros_params', 'oak-d-rgbd-imu-ros-params.yaml'),
             description='Full path to the ROS2 parameters file to use for all launched nodes')
 
         base_frame = ""
